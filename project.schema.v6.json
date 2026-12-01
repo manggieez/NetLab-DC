@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://netlab-dc.local/schemas/project-v6.schema.json",
+  "title": "NETLAB DC project v6",
+  "description": "Version 6 project format with typed physical interfaces and persisted cable standards.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "metadata", "devices", "connections", "presentation", "physical", "simulation"],
+  "properties": {
+    "format": { "const": "netlab-dc-project" },
+    "schemaVersion": { "const": 6 },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "devices": { "type": "array", "items": { "$ref": "#/$defs/device" } },
+    "connections": { "type": "array", "items": { "$ref": "#/$defs/connection" } },
+    "presentation": { "$ref": "#/$defs/presentation" },
+    "physical": { "$ref": "#/$defs/physical" },
+    "simulation": { "$ref": "#/$defs/simulation" }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["projectId", "name", "createdAt", "updatedAt"],
+      "properties": {
+        "projectId": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "description": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    "ipv4": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "prefixLength"],
+      "properties": {
+        "address": { "type": "string", "format": "ipv4" },
+        "prefixLength": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "defaultGateway": { "type": "string", "format": "ipv4" }
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "media", "connector", "medium", "interfaceId"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "media": { "enum": ["ethernet", "telephone", "console", "serial", "usb", "coaxial"] },
+        "connector": { "enum": ["rj11", "rj12", "rj45", "lc", "sc", "st", "mpo", "gg45", "tera", "db9", "usb-a", "usb-b", "usb-c", "f-type", "sfp-plus"] },
+        "medium": { "enum": ["copper", "fiber", "telephone-wire", "serial-copper", "usb-copper", "coaxial", "twinax"] },
+        "fiberMode": { "enum": ["multimode", "singlemode"] },
+        "fiberStandards": { "type": "array", "uniqueItems": true, "items": { "enum": ["OS1", "OS2", "OM1", "OM2", "OM3", "OM4", "OM5"] } },
+        "wavelengthNm": { "type": "integer", "minimum": 1 },
+        "speedMbps": { "type": "integer", "minimum": 10 },
+        "interfaceId": { "$ref": "#/$defs/id" },
+        "moduleInstanceId": { "$ref": "#/$defs/id" },
+        "role": { "enum": ["management", "console", "dce", "dte", "host", "phone", "socket"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "medium": { "const": "fiber" } }, "required": ["medium"] },
+          "then": {
+            "required": ["fiberMode"],
+            "properties": {
+              "connector": { "enum": ["lc", "sc", "st", "mpo", "sfp-plus"] }
+            }
+          },
+          "else": {
+            "properties": { "fiberMode": false }
+          }
+        }
+      ]
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "physicalPortId", "interfaceType", "macAddress", "adminEnabled", "ipv4"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "physicalPortId": { "$ref": "#/$defs/id" },
+        "interfaceType": { "enum": ["ethernet", "telephone", "console", "serial", "usb", "coaxial"] },
+        "macAddress": {
+          "oneOf": [
+            { "type": "string", "pattern": "^(?:[0-9A-F][26AE])(?::[0-9A-F]{2}){5}$" },
+            { "type": "null" }
+          ],
+          "description": "Canonical version 1 locally administered unicast MAC address."
+        },
+        "adminEnabled": { "type": "boolean" },
+        "ipv4": { "oneOf": [{ "$ref": "#/$defs/ipv4" }, { "type": "null" }] },
+        "moduleInstanceId": { "$ref": "#/$defs/id" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "interfaceType": { "const": "ethernet" } }, "required": ["interfaceType"] },
+          "then": { "properties": { "macAddress": { "type": "string" } } },
+          "else": {
+            "properties": {
+              "macAddress": { "type": "null" },
+              "ipv4": { "type": "null" }
+            }
+          }
+        }
+      ]
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "slotType", "compatibleModuleIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "slotType": { "enum": ["sfp", "sfp-plus", "sfp28", "qsfp", "nic"] },
+        "compatibleModuleIds": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "modelId", "slotId"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "modelId": { "$ref": "#/$defs/id" },
+        "slotId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chassisModelId", "slots", "modules", "poweredOn"],
+      "properties": {
+        "chassisModelId": { "$ref": "#/$defs/id" },
+        "slots": { "type": "array", "items": { "$ref": "#/$defs/slot" } },
+        "modules": { "type": "array", "items": { "$ref": "#/$defs/module" } },
+        "poweredOn": { "type": "boolean" }
+      }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "kind", "modelId", "ports", "interfaces", "hardware", "configuration"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "kind": { "enum": ["router", "ethernet-switch", "pc", "server", "analog-phone", "telephone-socket", "voice-gateway", "console-terminal", "cable-modem", "coax-outlet"] },
+        "modelId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ports": { "type": "array", "items": { "$ref": "#/$defs/port" } },
+        "interfaces": { "type": "array", "items": { "$ref": "#/$defs/interface" } },
+        "hardware": { "$ref": "#/$defs/hardware" },
+        "configuration": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hostname": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "switching": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": { "macLearningEnabled": { "type": "boolean" } }
+            }
+          }
+        },
+        "rackPlacement": { "$ref": "#/$defs/rackPlacement" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "ethernet-switch" } }, "required": ["kind"] },
+          "then": { "properties": { "configuration": { "required": ["switching"] } } },
+          "else": { "properties": { "configuration": { "properties": { "switching": false } } } }
+        }
+      ]
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deviceId", "interfaceId"],
+      "properties": {
+        "deviceId": { "$ref": "#/$defs/id" },
+        "interfaceId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "media", "medium", "cableTypeId", "endpointA", "endpointB"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "media": { "enum": ["ethernet", "telephone", "console", "serial", "usb", "coaxial"] },
+        "medium": { "enum": ["copper", "fiber", "telephone-wire", "serial-copper", "usb-copper", "coaxial", "twinax"] },
+        "cableTypeId": { "$ref": "#/$defs/id" },
+        "lengthMeters": { "type": "number", "exclusiveMinimum": 0 },
+        "dceEndpoint": { "enum": ["endpointA", "endpointB"] },
+        "endpointA": { "$ref": "#/$defs/endpoint" },
+        "endpointB": { "$ref": "#/$defs/endpoint" }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["devicePositions"],
+      "properties": {
+        "devicePositions": { "type": "object", "additionalProperties": { "$ref": "#/$defs/position" } },
+        "viewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "zoom": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 }
+          }
+        }
+      }
+    },
+    "rackPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rackId", "startU", "heightU"],
+      "properties": {
+        "rackId": { "$ref": "#/$defs/id" },
+        "startU": { "type": "integer", "minimum": 1 },
+        "heightU": { "type": "integer", "minimum": 1 },
+        "view": { "enum": ["front", "rear"] }
+      }
+    },
+    "rack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "units"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "units": { "type": "integer", "minimum": 1, "maximum": 60 },
+        "location": { "type": "string", "maxLength": 160 }
+      }
+    },
+    "physical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["racks"],
+      "properties": { "racks": { "type": "array", "items": { "$ref": "#/$defs/rack" } } }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seed", "realtimeDisplayRate"],
+      "properties": {
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "realtimeDisplayRate": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}

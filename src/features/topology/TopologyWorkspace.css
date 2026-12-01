@@ -1,0 +1,2410 @@
+.topology-workspace {
+  display: flex;
+  min-height: 0;
+  height: calc(100vh - 149px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #283642;
+  border-radius: 7px;
+  background: #131d26;
+}
+
+.topology-toolbar {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 9px;
+  border-bottom: 1px solid #283642;
+  background: #17212b;
+}
+
+.topology-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.topology-toolbar .button {
+  min-height: 31px;
+}
+
+.topology-toolbar .is-toggled {
+  border-color: #326b6c;
+  color: #8bd1ce;
+  background: #1d3439;
+}
+
+.topology-toolbar-divider {
+  width: 1px;
+  height: 22px;
+  margin: 0 5px;
+  background: #34434e;
+}
+
+.topology-snap-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.topology-main {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: 235px minmax(0, 1fr) 285px;
+}
+
+.topology-palette {
+  min-height: 0;
+  overflow: auto;
+  padding: 15px 11px;
+  border-right: 1px solid #283642;
+  background: #17212b;
+}
+
+.topology-palette-search {
+  display: block;
+  margin-top: 11px;
+}
+
+.topology-palette-search .text-input {
+  min-height: 33px;
+  padding: 7px 9px;
+  font-size: 10px;
+}
+
+.topology-palette-section {
+  display: grid;
+  gap: 5px;
+  margin-top: 17px;
+}
+
+.topology-palette-section h2 {
+  margin: 0 0 2px;
+  color: #788995;
+  font: 10px "DM Mono", Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.topology-palette-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #aab7c0;
+  background: transparent;
+  text-align: left;
+}
+
+.topology-palette-item:hover {
+  border-color: #354752;
+  background: #1d2b35;
+}
+
+.topology-palette-item.is-active {
+  border-color: #397f7d;
+  color: #d3efec;
+  background: #1d3539;
+}
+
+.topology-palette-item > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.topology-palette-item strong {
+  color: #d4dee4;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.topology-palette-item small {
+  color: #81919d;
+  font-size: 8px;
+}
+
+.topology-palette-device-icon {
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #465862;
+  border-radius: 5px;
+  color: #81c9c4;
+  background: #20313a;
+}
+
+.topology-palette-device-icon > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.topology-palette-empty,
+.topology-palette-help {
+  margin: 13px 2px 0;
+  color: #81919d;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.topology-palette-help {
+  margin-top: 20px;
+  padding-top: 11px;
+  border-top: 1px solid #2e3b46;
+}
+
+.topology-canvas {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: #101820;
+}
+
+.topology-canvas .react-flow__pane {
+  cursor: grab;
+}
+
+.topology-empty-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: #7f939f;
+  pointer-events: none;
+}
+
+.topology-empty-state strong {
+  color: #cbd6dd;
+  font-size: 13px;
+}
+
+.topology-empty-state span {
+  max-width: 300px;
+  color: #82919d;
+  font-size: 11px;
+  text-align: center;
+}
+
+.topology-inspector {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 15px 12px;
+  border-left: 1px solid #283642;
+  background: #17212b;
+  overflow-wrap: anywhere;
+}
+
+.topology-simulation-panel {
+  display: grid;
+  align-content: start;
+  gap: 11px;
+}
+
+.topology-simulation-panel h2 {
+  margin: -5px 0 0;
+}
+
+.simulation-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #354550;
+  border-radius: 4px;
+  color: #b8c6ce;
+  background: #141f28;
+  font-size: 10px;
+}
+
+.simulation-status small {
+  color: #83939e;
+  font: 8px "DM Mono", Consolas, monospace;
+}
+
+.simulation-status-running {
+  border-color: #326b6c;
+  color: #8bd1ce;
+}
+
+.simulation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.simulation-rate-control,
+.simulation-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #8999a3;
+  font-size: 9px;
+}
+
+.simulation-rate-control > span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.simulation-rate-control strong {
+  color: #bdcbd2;
+  font: 9px "DM Mono", Consolas, monospace;
+}
+
+.simulation-rate-control input {
+  width: 100%;
+  accent-color: #59b9b1;
+}
+
+.simulation-ping-form {
+  display: grid;
+  gap: 8px;
+  padding-top: 11px;
+  border-top: 1px solid #2d3b46;
+}
+
+.simulation-ping-form > .eyebrow {
+  color: #99aaaF;
+}
+
+.simulation-field .text-input {
+  min-width: 0;
+  height: 29px;
+  padding: 5px 7px;
+  font-size: 9px;
+}
+
+.simulation-ping-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.simulation-hint {
+  margin: 0;
+  color: #82919d;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.simulation-error {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+  margin: 0;
+  padding: 7px;
+  border: 1px solid #824d46;
+  border-radius: 4px;
+  color: #edb6aa;
+  background: #382524;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.simulation-error .icon-button {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.simulation-ping-results,
+.simulation-event-section,
+.simulation-event-inspector,
+.simulation-frame-details,
+.simulation-table-summary {
+  display: grid;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid #2d3b46;
+}
+
+.simulation-ping-result {
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid #2d3b46;
+  border-radius: 4px;
+  background: #141f28;
+}
+
+.simulation-ping-result strong {
+  color: #cbd6dd;
+  font: 10px "DM Mono", Consolas, monospace;
+}
+
+.simulation-ping-result span,
+.simulation-ping-result small {
+  color: #8999a3;
+  font-size: 8px;
+}
+
+.simulation-event-list {
+  display: grid;
+  max-height: 230px;
+  gap: 3px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulation-event-list button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 43px minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #aab8c0;
+  background: #141f28;
+  text-align: left;
+  cursor: pointer;
+}
+
+.simulation-event-list button:hover,
+.simulation-event-list button.is-selected {
+  border-color: #3a6264;
+  background: #1b2c33;
+}
+
+.simulation-event-list time {
+  color: #758691;
+  font: 8px "DM Mono", Consolas, monospace;
+}
+
+.simulation-event-list button span {
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.simulation-event-inspector > strong {
+  color: #cbd6dd;
+  font: 9px "DM Mono", Consolas, monospace;
+}
+
+.simulation-event-inspector > p {
+  margin: 0;
+  color: #95a5af;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.simulation-event-inspector dl,
+.simulation-frame-details dl {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+
+.simulation-event-inspector dl > div,
+.simulation-frame-details dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.simulation-event-inspector dt,
+.simulation-frame-details dt {
+  color: #81919d;
+  font-size: 8px;
+}
+
+.simulation-event-inspector dd,
+.simulation-frame-details dd {
+  margin: 0;
+  color: #bdcbd2;
+  font: 8px "DM Mono", Consolas, monospace;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.simulation-frame-details {
+  gap: 7px;
+}
+
+.simulation-table-summary .topology-inspector-section-heading {
+  margin: 0;
+  font-size: 9px;
+}
+
+.simulation-table-summary details {
+  padding: 6px;
+  border: 1px solid #2d3b46;
+  border-radius: 4px;
+  background: #141f28;
+}
+
+.simulation-table-summary summary {
+  display: flex;
+  justify-content: space-between;
+  color: #b9c7ce;
+  font-size: 9px;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.simulation-table-summary summary span {
+  color: #84939e;
+  font: 8px "DM Mono", Consolas, monospace;
+}
+
+.simulation-table-summary ul {
+  display: grid;
+  gap: 5px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulation-table-summary li {
+  display: grid;
+  gap: 2px;
+  padding-top: 5px;
+  border-top: 1px solid #2d3b46;
+}
+
+.simulation-table-summary li strong {
+  color: #bdcbd2;
+  font: 8px "DM Mono", Consolas, monospace;
+}
+
+.simulation-table-summary li span {
+  color: #82919d;
+  font-size: 8px;
+}
+
+.topology-inspector h2 {
+  margin: 6px 0 12px;
+  color: #dfe7ed;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.topology-inspector .field-label {
+  margin-top: 14px;
+}
+
+.topology-inspector .text-area {
+  min-height: 73px;
+}
+
+.topology-inspector-hint {
+  margin: 16px 0 0;
+  color: #82919d;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.topology-inspector-section {
+  margin-top: 20px;
+  padding-top: 13px;
+  border-top: 1px solid #2d3b46;
+}
+
+.topology-inspector-section-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: #cbd6dd;
+  font-size: 11px;
+}
+
+.topology-inspector-section-heading span {
+  color: #84939e;
+  font: 10px "DM Mono", Consolas, monospace;
+}
+
+.topology-inspector-list {
+  display: grid;
+  gap: 4px;
+}
+
+.topology-inspector-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid #2d3b46;
+  border-radius: 4px;
+  background: #141f28;
+}
+
+.topology-inspector-row > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.topology-inspector-row strong {
+  color: #cbd6dd;
+  font: 10px "DM Mono", Consolas, monospace;
+}
+
+.topology-inspector-row small {
+  color: #83929e;
+  font-size: 9px;
+}
+
+.topology-inspector-row .topology-mac-address {
+  color: #71818d;
+  font: 8px "DM Mono", Consolas, monospace;
+}
+
+
+
+.topology-delete-device {
+  width: 100%;
+  margin-top: 20px;
+  border-color: #5a3d3a;
+}
+
+.topology-action-error {
+  padding: 8px;
+  border: 1px solid #824d46;
+  border-radius: 4px;
+  color: #edb6aa;
+  background: #382524;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.topology-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-top: 1px solid #824d46;
+  color: #edb6aa;
+  background: #382524;
+  font-size: 10px;
+}
+
+.topology-feedback .icon-button {
+  height: 24px;
+}
+
+@media (max-width: 1050px) {
+  .topology-main {
+    grid-template-columns: 195px minmax(0, 1fr) 235px;
+  }
+  .topology-toolbar {
+    align-items: flex-start;
+  }
+}
+
+.workspace-project-view .topology-workspace {
+  height: auto;
+  min-height: 360px;
+  flex: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.topology-device-node {
+  position: relative;
+  display: grid;
+  width: 142px;
+  min-height: 108px;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  padding: 11px 9px;
+  border: 1px solid #354652;
+  border-radius: 9px;
+  color: #dce5eb;
+  background: #17232c;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.topology-device-node:focus-visible {
+  outline: 2px solid #77c5bf;
+  outline-offset: 3px;
+}
+
+.topology-device-health-indicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #111a22;
+  font: 700 10px/1 "DM Mono", Consolas, monospace;
+}
+
+.topology-device-health-healthy {
+  color: #62ca91;
+}
+
+.topology-device-health-warning {
+  color: #e5aa54;
+}
+
+.topology-device-health-down {
+  color: #ed6969;
+}
+
+.topology-device-health-unknown {
+  color: #82919d;
+}
+
+.topology-device-node.is-selected {
+  border-color: #57b7b0;
+  background: #1b2c33;
+}
+
+.topology-device-symbol {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #344752;
+  border-radius: 11px;
+  color: #8bcac5;
+  background: #20313a;
+}
+
+.topology-device-node[data-device-kind="ethernet-switch"] .topology-device-symbol {
+  color: #9dc8d9;
+  background: #22323c;
+}
+
+.topology-device-node[data-device-kind="pc"] .topology-device-symbol {
+  color: #a9c5df;
+  background: #242f3b;
+}
+
+.topology-device-node[data-device-kind="server"] .topology-device-symbol {
+  color: #c9b991;
+  background: #302f2a;
+}
+
+.topology-device-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: #e4edf1;
+  font-size: 11px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topology-device-model {
+  max-width: 100%;
+  overflow: hidden;
+  color: #8596a1;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topology-hidden-connection-handles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.topology-device-node .topology-port-handle {
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.topology-inspector-model {
+  margin: -6px 0 0;
+  color: #8899a5;
+  font-size: 10px;
+}
+
+.topology-open-details {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.topology-connection-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topology-connection-panel h2 {
+  margin-bottom: 0;
+}
+
+.topology-connection-steps {
+  display: grid;
+  gap: 7px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: connection-step;
+}
+
+.topology-connection-steps li {
+  color: #788a96;
+  font-size: 10px;
+  counter-increment: connection-step;
+}
+
+.topology-connection-steps li::before {
+  display: inline-grid;
+  width: 17px;
+  height: 17px;
+  margin-right: 7px;
+  place-items: center;
+  border: 1px solid #3b4b55;
+  border-radius: 50%;
+  color: #91a1ab;
+  content: counter(connection-step);
+  font: 9px "DM Mono", Consolas, monospace;
+}
+
+.topology-connection-steps li.is-current {
+  color: #dce8e9;
+}
+
+.topology-connection-steps li.is-current::before {
+  border-color: #57b7b0;
+  color: #a4e0db;
+  background: #1d383d;
+}
+
+.topology-connection-field {
+  display: grid;
+  gap: 7px;
+}
+
+.topology-cable-catalog {
+  display: grid;
+  max-height: 48vh;
+  gap: 7px;
+  overflow: auto;
+  padding-right: 3px;
+}
+
+.topology-cable-category {
+  border: 1px solid #2e3d48;
+  border-radius: 5px;
+  background: #141f28;
+}
+
+.topology-cable-category > summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  color: #cbd6dd;
+  font-size: 10px;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.topology-cable-category > summary span {
+  color: #80929e;
+  font: 9px "DM Mono", Consolas, monospace;
+}
+
+.topology-cable-card-list {
+  display: grid;
+  gap: 5px;
+  padding: 0 5px 5px;
+}
+
+.topology-cable-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #33434e;
+  border-radius: 5px;
+  color: #cbd6dd;
+  background: #1b2832;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topology-cable-card:hover,
+.topology-cable-card:focus-visible {
+  border-color: #57b7b0;
+  background: #20343a;
+}
+
+.topology-cable-card-swatch {
+  display: block;
+  width: 19px;
+  height: 3px;
+  flex: 0 0 auto;
+  margin-top: 6px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #0e171e;
+}
+
+.topology-cable-card-content {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.topology-cable-card-content strong,
+.topology-cable-selected strong {
+  color: #dce5eb;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.topology-cable-card-content small,
+.topology-cable-selected small {
+  color: #8fa0ab;
+  font-size: 8px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.topology-cable-card-content > span {
+  color: #9aa8b1;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.topology-cable-legacy {
+  margin-left: auto;
+  padding: 2px 4px;
+  border: 1px solid #746347;
+  border-radius: 3px;
+  color: #d1b785;
+  font-size: 7px;
+  text-transform: uppercase;
+}
+
+.topology-cable-selected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #3e6668;
+  border-radius: 5px;
+  background: #1b3035;
+}
+
+.topology-cable-selected > div {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.topology-cable-length {
+  display: grid;
+  gap: 5px;
+  color: #aab8c0;
+  font-size: 9px;
+}
+
+.topology-cable-length small {
+  color: #82919d;
+  font-size: 8px;
+}
+
+.topology-interface-choice-list {
+  display: grid;
+  max-height: 37vh;
+  gap: 5px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.topology-interface-choice {
+  display: grid;
+  width: 100%;
+  gap: 5px;
+  padding: 8px;
+  border: 1px solid #33434e;
+  border-radius: 5px;
+  color: #cbd6dd;
+  background: #1a2731;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topology-interface-choice:not(:disabled):hover,
+.topology-interface-choice[aria-pressed="true"] {
+  border-color: #57b7b0;
+  background: #20343a;
+}
+
+.topology-interface-choice:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.topology-interface-choice-heading {
+  display: grid;
+  gap: 3px;
+}
+
+.topology-interface-choice-heading strong {
+  font-size: 10px;
+}
+
+.topology-interface-choice-heading small,
+.topology-interface-choice-status {
+  color: #91a1ab;
+  font-size: 8px;
+}
+
+.topology-interface-choice.is-incompatible .topology-interface-choice-status {
+  color: #d58e83;
+}
+
+.topology-interface-choice.is-connected .topology-interface-choice-status {
+  color: #d1b785;
+}
+
+.topology-connection-details {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+}
+
+.topology-connection-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+}
+
+.topology-connection-details dt {
+  color: #82919d;
+}
+
+.topology-connection-details dd {
+  margin: 0;
+  color: #cbd6dd;
+  text-align: right;
+}
+
+.topology-connection-detail-endpoint {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+  font-size: 9px;
+}
+
+.topology-connection-detail-endpoint strong {
+  color: #dce5eb;
+}
+
+.topology-connection-detail-endpoint span {
+  color: #8fa0ab;
+}
+
+.topology-edge-status {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #e5aa54;
+  background: #101820;
+  box-shadow: 0 0 0 2px rgb(16 24 32 / 78%);
+  font: 700 12px/1 "DM Mono", Consolas, monospace;
+  pointer-events: none;
+  user-select: none;
+}
+
+.topology-edge-status-down {
+  color: #ed6969;
+}
+
+.topology-edge-status-warning {
+  color: #e5aa54;
+}
+
+.topology-edge-status-healthy {
+  color: #62ca91;
+}
+
+.topology-traffic-flow {
+  pointer-events: none;
+}
+
+.topology-traffic-dot {
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 55%));
+}
+
+.topology-cable-health {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 4px 7px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: #18232c;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.topology-cable-health-healthy {
+  color: #62ca91;
+}
+
+.topology-cable-health-warning {
+  color: #e5aa54;
+}
+
+.topology-cable-health-down {
+  color: #ed6969;
+}
+
+.topology-cable-health-unknown {
+  color: #9aa8b2;
+}
+
+.topology-cable-summary-header {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.topology-cable-summary-title {
+  min-width: 0;
+}
+
+.topology-cable-summary-header h2 {
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.topology-current-explanation {
+  margin: 10px 0 0;
+  color: #d6c08f;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.topology-compact-section {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #2d3b46;
+}
+
+.topology-connection-overview {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+}
+
+.topology-connection-overview p {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  margin: 0;
+}
+
+.topology-connection-overview strong,
+.topology-connection-overview p > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.topology-connection-overview strong {
+  color: #e0e8ed;
+  font-size: 10px;
+}
+
+.topology-connection-overview p > span {
+  color: #8797a2;
+  font-size: 9px;
+}
+
+.topology-connection-arrow {
+  color: #97a8b1;
+  font-size: 12px;
+}
+
+.topology-summary-facts {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  margin: 0;
+}
+
+.topology-summary-facts > div {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(70px, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 7px;
+  font-size: 9px;
+}
+
+.topology-summary-facts dt {
+  color: #82919d;
+}
+
+.topology-summary-facts dd {
+  min-width: 0;
+  margin: 0;
+  color: #cbd6dd;
+  overflow-wrap: anywhere;
+}
+
+.topology-diagnostic-note {
+  min-width: 0;
+  margin: 0;
+  color: #9aa8b2;
+  font-size: 9px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.topology-troubleshooting-toggle {
+  width: 100%;
+  margin-top: 14px;
+  border: 1px solid #344752;
+}
+
+.topology-troubleshooting-guide {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.topology-troubleshooting-objectives,
+.topology-troubleshooting-hint {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #2d3b46;
+  border-radius: 4px;
+  background: #141f28;
+}
+
+.topology-troubleshooting-objectives h3 {
+  margin: 0;
+  color: #cbd6dd;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.topology-troubleshooting-objectives ul {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topology-troubleshooting-objectives label {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  color: #cbd6dd;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.topology-troubleshooting-objectives input {
+  margin: 1px 0 0;
+  accent-color: #62ca91;
+}
+
+.topology-troubleshooting-objectives label span,
+.topology-troubleshooting-hint p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.topology-troubleshooting-hint strong {
+  color: #e5aa54;
+  font-size: 9px;
+}
+
+.topology-troubleshooting-hint p {
+  margin: 0;
+  color: #aab8c0;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.topology-troubleshooting-hint button {
+  justify-self: start;
+  min-height: 28px;
+  font-size: 9px;
+}
+
+.topology-troubleshooting-hint button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.topology-connection-field .text-input {
+  min-height: 36px;
+  font-size: 10px;
+}
+
+.topology-connection-endpoint {
+  display: grid;
+  gap: 4px;
+  padding: 9px;
+  border: 1px solid #33434d;
+  border-radius: 5px;
+  background: #141f28;
+}
+
+.topology-connection-endpoint span {
+  color: #81919d;
+  font: 8px "DM Mono", Consolas, monospace;
+  text-transform: uppercase;
+}
+
+.topology-connection-endpoint strong {
+  color: #d7e3e7;
+  font-size: 10px;
+}
+
+.topology-connection-endpoint small {
+  color: #91aaa9;
+  font-size: 9px;
+}
+
+.topology-connection-actions {
+  display: grid;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.topology-connection-actions .button {
+  width: 100%;
+}
+
+.topology-feedback-success {
+  border-color: #315a4b;
+  color: #a8d7bf;
+  background: #1b3029;
+}
+
+.device-window-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  padding: 24px;
+  place-items: center;
+  background: #080e13bb;
+}
+
+.device-window {
+  position: relative;
+  display: flex;
+  width: min(860px, 100%);
+  height: min(820px, calc(100dvh - 48px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #344650;
+  border-radius: 9px;
+  color: #dce5eb;
+  background: #17212b;
+  box-shadow: 0 16px 48px #0008;
+}
+
+.device-window-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #2d3b46;
+}
+
+.device-window-header h2 {
+  margin: 5px 0 3px;
+  color: #e3ebef;
+  font-size: 16px;
+}
+
+.device-window-header p {
+  margin: 0;
+  color: #8b9ba6;
+  font-size: 10px;
+}
+
+.device-window-content {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 17px 20px;
+}
+
+.device-window-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  padding: 0 20px;
+  border-bottom: 1px solid #2d3b46;
+}
+
+.device-window-tabs button {
+  min-height: 39px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #8c9ca6;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.device-window-tabs button[aria-selected="true"] {
+  border-bottom-color: #59b9b1;
+  color: #dce8e9;
+}
+
+.device-window-tabs button:focus-visible {
+  outline: 2px solid #80d5cd;
+  outline-offset: -2px;
+}
+
+.device-window-tab-panel {
+  display: grid;
+  align-content: start;
+  gap: 15px;
+}
+
+.device-window-section {
+  display: grid;
+  gap: 10px;
+}
+
+.device-window-power {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 12px;
+  border: 1px solid #2d3b46;
+  border-radius: 5px;
+  background: #141f28;
+}
+
+.device-window-power strong {
+  display: block;
+  margin-top: 4px;
+  color: #dce5eb;
+  font-size: 11px;
+}
+
+.device-window-power p {
+  margin: 4px 0 0;
+  color: #8798a2;
+  font-size: 9px;
+}
+
+.device-power-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.device-power-indicator {
+  display: grid;
+  min-width: 20px;
+  justify-items: center;
+  gap: 4px;
+}
+
+.device-power-indicator-lens {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #5b686e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #29353a, #11191d 72%);
+  box-shadow: inset 0 1px 2px #000b;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.device-power-indicator-lens::after {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #9eabb0;
+  content: "";
+  opacity: 0.3;
+}
+
+.device-power-indicator.is-lit .device-power-indicator-lens {
+  border-color: #9ae3a7;
+  background: radial-gradient(circle at 35% 30%, #d4ffdc, #65d881 54%, #27864e);
+  box-shadow: 0 0 5px 1px #69e79775, inset 0 0 2px #effff2;
+}
+
+.device-power-indicator.is-lit .device-power-indicator-lens::after {
+  background: #f3fff5;
+  opacity: 0.8;
+}
+
+.device-power-indicator-label {
+  color: #819099;
+  font: 6px "DM Mono", Consolas, monospace;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.device-power-rocker {
+  display: grid;
+  width: 104px;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 10px 33px;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid #53616a;
+  border-radius: 6px;
+  color: #78878f;
+  background: linear-gradient(180deg, #303b41, #202a30);
+  box-shadow: inset 0 1px 2px #ffffff12, 0 2px 4px #0005;
+  cursor: pointer;
+  user-select: none;
+}
+
+.device-power-rocker:focus-visible {
+  outline: 2px solid #80d5cd;
+  outline-offset: 3px;
+}
+
+.device-power-rocker-mark {
+  align-self: center;
+  font: 7px "DM Mono", Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.device-power-rocker.is-off .device-power-rocker-mark-off,
+.device-power-rocker.is-on .device-power-rocker-mark-on {
+  color: #d7e1e4;
+}
+
+.device-power-rocker-well {
+  grid-column: 1 / -1;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid #10171b;
+  border-radius: 4px;
+  background: #11191e;
+  box-shadow: inset 0 2px 4px #0009;
+}
+
+.device-power-rocker-actuator {
+  position: relative;
+  display: flex;
+  width: 50%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #87939a;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #849096, #58656c 55%, #3b474d);
+  box-shadow: inset 0 1px 1px #ffffff52, 0 1px 2px #0009;
+  transform: translateX(0);
+  transition: transform 140ms cubic-bezier(0.2, 0.75, 0.35, 1);
+}
+
+.device-power-rocker.is-on .device-power-rocker-actuator {
+  border-color: #80b69b;
+  background: linear-gradient(180deg, #708f83, #4b6c60 55%, #344d44);
+  transform: translateX(100%);
+}
+
+.device-power-rocker-symbol {
+  color: #e4ecee;
+  font: 11px "DM Mono", Consolas, monospace;
+  line-height: 1;
+  text-shadow: 0 1px 1px #0008;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-power-indicator-lens {
+    transition: none;
+  }
+
+  .device-power-rocker-actuator {
+    transition: none;
+  }
+}
+
+.device-window-future {
+  padding: 14px;
+  border: 1px solid #2d3b46;
+  border-radius: 5px;
+  background: #141f28;
+}
+
+.device-window-future p {
+  margin: 0;
+  color: #8798a2;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.device-window-section h3 {
+  margin: 0;
+  color: #d4dfe4;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.device-window-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.device-window-section-heading > span {
+  color: #82929c;
+  font: 9px "DM Mono", Consolas, monospace;
+}
+
+.device-window-info-grid {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.7fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 8px 12px;
+  padding: 11px;
+  border: 1px solid #2d3b46;
+  border-radius: 5px;
+  background: #141f28;
+}
+
+.device-window-info-grid > span {
+  color: #81919d;
+  font-size: 9px;
+}
+
+.device-window-info-grid > strong {
+  overflow-wrap: anywhere;
+  color: #cbd6dd;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.device-window-name-control .text-input {
+  min-height: 31px;
+  padding: 5px 7px;
+  font-size: 10px;
+}
+
+.device-window-interfaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.device-window-interface {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #2d3b46;
+  border-radius: 5px;
+  background: #141f28;
+}
+
+.device-window-interface.is-selected {
+  border-color: #57b7b0;
+  background: #1b2c33;
+}
+
+.device-window-interface-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.device-window-interface-heading strong {
+  color: #d2dfe4;
+  font: 10px "DM Mono", Consolas, monospace;
+}
+
+.device-window-interface-heading span {
+  color: #93a3ad;
+  font-size: 9px;
+}
+
+.device-window-interface-heading span.is-connected {
+  color: #8dc9a7;
+}
+
+.device-window-interface dl {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+
+.device-window-interface dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.device-window-interface dt {
+  color: #81919d;
+  font-size: 9px;
+}
+
+.device-window-interface dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #c1cdd3;
+  font-size: 9px;
+  text-align: right;
+}
+
+.device-window-interface dd.device-window-mac {
+  font: 8px "DM Mono", Consolas, monospace;
+}
+
+.device-window-config-interface {
+  display: grid;
+  max-width: 240px;
+  gap: 5px;
+  margin-top: 10px;
+  color: #81919d;
+  font-size: 9px;
+}
+
+.device-window-config-interface .text-input {
+  height: 30px;
+  padding: 5px 7px;
+  font-size: 10px;
+}
+
+.interface-ipv4-editor {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #2d3b46;
+}
+
+.interface-ipv4-editor-heading {
+  color: #a9bac2;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.interface-ipv4-mode {
+  display: grid;
+  max-width: 240px;
+  gap: 4px;
+  color: #81919d;
+  font-size: 8px;
+}
+
+.interface-ipv4-mode .text-input {
+  height: 29px;
+  padding: 5px 7px;
+  font-size: 9px;
+}
+
+.interface-ipv4-dhcp-status {
+  margin: 0;
+  color: #9cabb2;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.interface-ipv4-editor-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  gap: 6px;
+}
+
+.interface-ipv4-editor-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  color: #81919d;
+  font-size: 8px;
+}
+
+.interface-ipv4-editor-fields .text-input {
+  min-width: 0;
+  height: 28px;
+  padding: 5px 7px;
+  font-size: 9px;
+}
+
+.interface-ipv4-editor-fields .interface-ipv4-gateway {
+  grid-column: 1 / -1;
+}
+
+.interface-ipv4-error {
+  margin: 0;
+  color: #edb6aa;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.interface-ipv4-editor-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.device-window-empty {
+  margin: 0;
+  color: #84939e;
+  font-size: 10px;
+}
+
+.device-window-slot-help {
+  margin: 0;
+  color: #84939e;
+  font-size: 10px;
+}
+
+.hardware-module-removal-target {
+  padding: 11px 12px;
+  border: 1px dashed #7e8d92;
+  border-radius: 5px;
+  color: #9eacb2;
+  background: #141f28;
+  font-size: 9px;
+  text-align: center;
+}
+
+.device-window button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.device-window-footer {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid #2d3b46;
+}
+
+@media (max-width: 600px) {
+  .device-window-backdrop {
+    padding: 10px;
+  }
+
+  .device-window {
+    height: min(820px, calc(100dvh - 20px));
+  }
+}
+
+.device-hardware-section {
+  display: grid;
+  gap: 7px;
+}
+
+.device-hardware-front {
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid #4b5c65;
+  border-radius: 6px;
+  color: #dce5eb;
+  background: #26343d;
+  box-shadow: inset 0 1px 0 #ffffff0d, 0 4px 12px #0003;
+}
+
+.device-hardware-front-router {
+  border-left: 3px solid #58b8b2;
+}
+
+.device-hardware-front-ethernet-switch {
+  border-radius: 3px;
+}
+
+.device-hardware-front-layer-3 {
+  border-top: 2px solid #c09a63;
+}
+
+.device-hardware-front-pc {
+  border-radius: 10px;
+}
+
+.device-hardware-front-server {
+  border-top: 3px solid #858d9a;
+  border-bottom: 3px solid #858d9a;
+}
+
+.device-hardware-front-header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1px 2px 10px;
+  border-bottom: 1px solid #41515a;
+}
+
+.device-hardware-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.device-hardware-brand strong {
+  overflow: hidden;
+  color: #e2e9ed;
+  font-size: 10px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-hardware-status,
+.device-hardware-port-led {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border: 1px solid #a6c8a9;
+  border-radius: 50%;
+  background: #67b78d;
+}
+
+.device-hardware-status.is-powered-off {
+  border-color: #9c8b80;
+  background: #615c5a;
+}
+
+.device-hardware-layer-badge {
+  padding: 2px 4px;
+  border: 1px solid #8e744d;
+  border-radius: 3px;
+  color: #d2b37e;
+  font: 8px "DM Mono", Consolas, monospace;
+}
+
+.device-hardware-model-id {
+  overflow: hidden;
+  color: #91a1ab;
+  font: 8px "DM Mono", Consolas, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-hardware-front-panel {
+  display: flex;
+  min-height: 104px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #3c4b54;
+  border-radius: 3px;
+  background: #172229;
+}
+
+.device-hardware-pc-computer {
+  display: flex;
+  min-width: 126px;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 5px 12px 5px 4px;
+  border-right: 1px solid #41515a;
+}
+
+.device-hardware-pc-monitor {
+  display: grid;
+  width: 58px;
+  height: 45px;
+  justify-items: center;
+  align-content: end;
+}
+
+.device-hardware-pc-monitor > span {
+  width: 100%;
+  height: 34px;
+  border: 2px solid #88979e;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #1d3844, #233e48 55%, #172a33);
+  box-shadow: inset 0 0 0 2px #172229;
+}
+
+.device-hardware-pc-monitor > i {
+  width: 28px;
+  height: 7px;
+  border-bottom: 2px solid #78888f;
+  border-left: 1px solid #78888f;
+  border-right: 1px solid #78888f;
+}
+
+.device-hardware-pc-tower {
+  position: relative;
+  display: grid;
+  width: 31px;
+  height: 53px;
+  align-content: start;
+  justify-items: center;
+  gap: 5px;
+  padding-top: 7px;
+  border: 1px solid #718088;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #27343b, #36444b 50%, #26333a);
+}
+
+.device-hardware-pc-tower > span {
+  width: 18px;
+  height: 3px;
+  border: 1px solid #829096;
+  border-radius: 1px;
+  background: #182127;
+}
+
+.device-hardware-pc-tower > i {
+  position: absolute;
+  right: 4px;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #70c994;
+}
+
+.device-hardware-port-bank {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  align-content: center;
+}
+
+.device-hardware-port-bank-router {
+  grid-template-columns: repeat(2, minmax(54px, 76px));
+}
+
+.device-hardware-port-bank-ethernet-switch {
+  flex: 1 1 390px;
+  grid-template-columns: repeat(6, minmax(42px, 1fr));
+}
+
+.device-hardware-port-bank-pc {
+  grid-template-columns: minmax(72px, 100px);
+}
+
+.device-hardware-port-bank-server {
+  grid-template-columns: repeat(2, minmax(54px, 78px));
+}
+
+.device-hardware-console-port {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 46px;
+  color: #aab9bf;
+}
+
+.device-hardware-console-port > span {
+  width: 18px;
+  height: 12px;
+  border: 1px solid #87969a;
+  border-radius: 2px;
+  background: #0e171c;
+  box-shadow: inset 0 0 0 2px #26363b;
+}
+
+.device-hardware-console-port small {
+  font: 7px "DM Mono", Consolas, monospace;
+}
+
+.device-hardware-port {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 51px;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  padding: 4px 2px 3px;
+  border: 1px solid #394b55;
+  border-radius: 3px;
+  color: #b6c3ca;
+  background: #202e36;
+  cursor: pointer;
+}
+
+.device-hardware-port:hover,
+.device-hardware-port.is-selected {
+  border-color: #62c2b8;
+  background: #223b40;
+}
+
+.device-hardware-port:focus-visible,
+.device-hardware-slot button:focus-visible,
+.hardware-module-card:focus-visible {
+  outline: 2px solid #80d5cd;
+  outline-offset: 2px;
+}
+
+.device-hardware-port-socket {
+  display: grid;
+  width: 23px;
+  height: 15px;
+  place-items: center;
+  border: 1px solid #a3a99b;
+  border-radius: 1px;
+  background: #0e171c;
+}
+
+.device-hardware-port-socket > span {
+  width: 14px;
+  height: 8px;
+  border: 1px solid #56656a;
+  background: #10191e;
+}
+
+.device-hardware-port-lc .device-hardware-port-socket {
+  width: 28px;
+  border-color: #c0a76f;
+  background: #1b1b16;
+}
+
+.device-hardware-port-lc .device-hardware-port-socket > span {
+  width: 19px;
+  height: 8px;
+  border-color: #998350;
+  background: #252316;
+}
+
+.device-hardware-port-led {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border: 0;
+  background: #59645d;
+}
+
+.device-hardware-port-led.is-connected {
+  background: #7bd49d;
+}
+
+.device-hardware-port-label {
+  max-width: 100%;
+  overflow: hidden;
+  color: #cbd6dc;
+  font: 7px "DM Mono", Consolas, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-hardware-port.is-disabled {
+  opacity: 0.55;
+}
+
+.device-hardware-port-missing {
+  align-content: center;
+  color: #e9a79c;
+  font-size: 8px;
+  text-align: center;
+}
+
+.device-hardware-port-missing small {
+  color: #d09d94;
+  font-size: 7px;
+}
+
+.device-hardware-slot-bank {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.device-hardware-slot {
+  display: grid;
+  min-width: 145px;
+  align-content: start;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid #52616a;
+  border-radius: 3px;
+  background: #202d35;
+}
+
+.device-hardware-slot.is-empty {
+  border-style: dashed;
+  border-color: #8c805c;
+}
+
+.device-hardware-slot-label {
+  color: #d1c195;
+  font: 8px "DM Mono", Consolas, monospace;
+  text-transform: uppercase;
+}
+
+.device-hardware-slot-empty,
+.device-hardware-slot-module {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid #48565e;
+  border-radius: 2px;
+  color: #c4d0d5;
+  background: #172229;
+  cursor: pointer;
+}
+
+.device-hardware-slot-empty:hover,
+.device-hardware-slot-module:hover {
+  border-color: #70bbb4;
+  background: #1d3036;
+}
+
+.device-hardware-slot-empty strong,
+.device-hardware-slot-module > span {
+  color: #d5e0e4;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.device-hardware-slot-empty small,
+.device-hardware-slot-module small {
+  color: #8fa0a9;
+  font-size: 7px;
+}
+
+.device-hardware-empty-cage {
+  width: 54px;
+  height: 19px;
+  border: 1px solid #a18c58;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #12191d 0, #12191d 5px, #3c3828 6px, #3c3828 7px);
+}
+
+.device-hardware-module-ports {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+  gap: 4px;
+}
+
+.device-module-thumbnail {
+  width: 58px;
+  height: 36px;
+  fill: #293a40;
+  stroke: #9da9a7;
+  stroke-width: 1;
+}
+
+.device-module-thumbnail g rect {
+  fill: #10191e;
+  stroke: #c0ab78;
+}
+
+.device-module-thumbnail g path,
+.device-module-thumbnail > path {
+  fill: none;
+  stroke: #738489;
+  stroke-width: 0.8;
+}
+
+.device-module-thumbnail > circle {
+  fill: #71bd91;
+  stroke: none;
+}
+
+.device-hardware-drive-bays {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(30px, 42px));
+  gap: 4px;
+  padding-right: 10px;
+  border-right: 1px solid #41515a;
+}
+
+.device-hardware-drive-bay {
+  display: grid;
+  height: 35px;
+  place-items: center;
+  border: 1px solid #596872;
+  border-radius: 2px;
+  background: #27353d;
+}
+
+.device-hardware-drive-bay > span {
+  width: 76%;
+  height: 18px;
+  border: 1px solid #46565e;
+  border-radius: 1px;
+  background: linear-gradient(#1a252b 45%, #35434a 46%, #35434a 55%, #1a252b 56%);
+}
+
+.device-hardware-help {
+  margin: 0;
+  color: #83949f;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.hardware-module-picker {
+  display: grid;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #384a54;
+  border-radius: 5px;
+  background: #141f28;
+}
+
+.hardware-module-picker-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.hardware-module-picker-header h3 {
+  margin: 5px 0;
+  color: #e1eaee;
+  font-size: 14px;
+}
+
+.hardware-module-picker-header p {
+  margin: 0;
+  color: #8d9da7;
+  font-size: 10px;
+}
+
+.hardware-module-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.hardware-module-card {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  align-content: start;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid #344650;
+  border-radius: 5px;
+  color: #d7e1e6;
+  background: #1d2a33;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hardware-module-card:hover {
+  border-color: #62bdb4;
+  background: #20343a;
+}
+
+.hardware-module-card .device-module-thumbnail {
+  width: 72px;
+  height: 44px;
+}
+
+.hardware-module-card > strong {
+  color: #e0e8ec;
+  font-size: 10px;
+}
+
+.hardware-module-card-type,
+.hardware-module-card-speed {
+  color: #a7c7c3;
+  font: 8px "DM Mono", Consolas, monospace;
+  text-transform: uppercase;
+}
+
+.hardware-module-card > small {
+  min-height: 30px;
+  color: #92a1aa;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.hardware-module-card-action {
+  padding-top: 5px;
+  color: #8ed3ca;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .device-hardware-front-panel {
+    align-items: flex-start;
+  }
+  .device-hardware-pc-computer {
+    border-right: 0;
+  }
+  .device-hardware-port-bank-ethernet-switch {
+    flex-basis: 100%;
+  }
+  .device-hardware-drive-bays {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .device-window-tabs { padding: 0 10px; }
+  .device-window-tabs button { padding: 0 8px; font-size: 9px; }
+  .device-window-power { align-items: flex-start; }
+}

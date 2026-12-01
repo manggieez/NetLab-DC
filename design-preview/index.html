@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c13">
+  <title>NETLAB DC — Design Preview</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="icon-cable" viewBox="0 0 24 24"><path d="M7 7V4H4v6h3V8h3v8h4v-3h3v3h3v-6h-3v2h-3V4h-4v3z"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 5v9l9 5 9-5V8M12 13v9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zm6 0h3v14h-3z"/></symbol>
+    <symbol id="icon-step" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM18 5v14"/></symbol>
+  </svg>
+  <div class="app-frame">
+    <aside class="nav-rail">
+      <a class="brand-mark" href="#" aria-label="NETLAB DC design preview">
+        <span class="brand-glyph"><i></i><i></i><i></i></span>
+        <span class="brand-name">NETLAB <b>DC</b><small>ENGINEERING STUDIO</small></span>
+      </a>
+      <div class="nav-caption">DESIGN PREVIEW</div>
+      <nav id="screen-nav" aria-label="Preview screens"></nav>
+      <div class="rail-footer">
+        <span class="status-dot amber"></span>
+        <div><strong>Concept review</strong><small>Mock data only</small></div>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <span class="window-mark">ND</span>
+          <span class="crumb">NETLAB DC</span><span class="crumb-sep">/</span>
+          <span id="screen-title" class="crumb current">Main Menu</span>
+        </div>
+        <div class="titlebar-right">
+          <span class="preview-pill"><span class="status-dot amber"></span> PREVIEW · NO LIVE SIMULATION</span>
+          <button class="icon-button" aria-label="Preview information" data-action="about">i</button>
+        </div>
+      </header>
+      <main id="screen-stage" class="screen-stage" tabindex="-1"></main>
+      <footer class="statusbar">
+        <span><span class="status-dot green"></span> Local design concept</span>
+        <span>Standalone HTML · No external resources</span>
+        <span id="footer-view">MAIN MENU</span>
+      </footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

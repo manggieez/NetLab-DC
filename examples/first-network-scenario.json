@@ -1,0 +1,325 @@
+{
+  "format": "netlab-dc-project",
+  "schemaVersion": 1,
+  "metadata": {
+    "projectId": "project-first-ping",
+    "name": "First Ping - Two PCs and a Switch",
+    "createdAt": "2026-11-29T08:00:00Z",
+    "updatedAt": "2026-11-29T08:00:00Z",
+    "description": "Initial acceptance fixture: port-specific Ethernet, ARP resolution, MAC learning, IPv4 and ICMP."
+  },
+  "devices": [
+    {
+      "id": "device-pc-a",
+      "name": "PC-A",
+      "kind": "pc",
+      "modelId": "pc-basic-v1",
+      "ports": [
+        {
+          "id": "port-pc-a-eth0",
+          "label": "Ethernet0",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-pc-a-eth0"
+        }
+      ],
+      "interfaces": [
+        {
+          "id": "if-pc-a-eth0",
+          "name": "Ethernet0",
+          "physicalPortId": "port-pc-a-eth0",
+          "macAddress": "02:BF:0E:14:D9:4B",
+          "adminEnabled": true,
+          "ipv4": {
+            "address": "192.168.10.10",
+            "prefixLength": 24
+          }
+        }
+      ],
+      "configuration": {
+        "hostname": "PC-A"
+      }
+    },
+    {
+      "id": "device-switch-1",
+      "name": "SW-1",
+      "kind": "ethernet-switch",
+      "modelId": "switch-l2-basic-v1",
+      "ports": [
+        {
+          "id": "port-sw-gi01",
+          "label": "Gi0/1",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi01"
+        },
+        {
+          "id": "port-sw-gi02",
+          "label": "Gi0/2",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi02"
+        },
+        {
+          "id": "port-sw-gi03",
+          "label": "Gi0/3",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi03"
+        },
+        {
+          "id": "port-sw-gi04",
+          "label": "Gi0/4",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi04"
+        },
+        {
+          "id": "port-sw-gi05",
+          "label": "Gi0/5",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi05"
+        },
+        {
+          "id": "port-sw-gi06",
+          "label": "Gi0/6",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi06"
+        },
+        {
+          "id": "port-sw-gi07",
+          "label": "Gi0/7",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi07"
+        },
+        {
+          "id": "port-sw-gi08",
+          "label": "Gi0/8",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi08"
+        },
+        {
+          "id": "port-sw-gi09",
+          "label": "Gi0/9",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi09"
+        },
+        {
+          "id": "port-sw-gi10",
+          "label": "Gi0/10",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi10"
+        },
+        {
+          "id": "port-sw-gi11",
+          "label": "Gi0/11",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi11"
+        },
+        {
+          "id": "port-sw-gi12",
+          "label": "Gi0/12",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-sw-gi12"
+        }
+      ],
+      "interfaces": [
+        {
+          "id": "if-sw-gi01",
+          "name": "Gi0/1",
+          "physicalPortId": "port-sw-gi01",
+          "macAddress": "02:5C:94:81:BF:DE",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi02",
+          "name": "Gi0/2",
+          "physicalPortId": "port-sw-gi02",
+          "macAddress": "02:5C:8D:E2:AA:7B",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi03",
+          "name": "Gi0/3",
+          "physicalPortId": "port-sw-gi03",
+          "macAddress": "02:5C:8A:0F:DB:30",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi04",
+          "name": "Gi0/4",
+          "physicalPortId": "port-sw-gi04",
+          "macAddress": "02:5C:83:70:FC:2D",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi05",
+          "name": "Gi0/5",
+          "physicalPortId": "port-sw-gi05",
+          "macAddress": "02:5C:7F:B5:0F:CA",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi06",
+          "name": "Gi0/6",
+          "physicalPortId": "port-sw-gi06",
+          "macAddress": "02:5C:7B:F9:FC:E7",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi07",
+          "name": "Gi0/7",
+          "physicalPortId": "port-sw-gi07",
+          "macAddress": "02:5C:75:44:04:9C",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi08",
+          "name": "Gi0/8",
+          "physicalPortId": "port-sw-gi08",
+          "macAddress": "02:5C:BE:F3:09:E9",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi09",
+          "name": "Gi0/9",
+          "physicalPortId": "port-sw-gi09",
+          "macAddress": "02:5C:BB:37:1D:86",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi10",
+          "name": "Gi0/10",
+          "physicalPortId": "port-sw-gi10",
+          "macAddress": "02:53:A5:35:A9:C0",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi11",
+          "name": "Gi0/11",
+          "physicalPortId": "port-sw-gi11",
+          "macAddress": "02:53:A9:08:79:0B",
+          "adminEnabled": true,
+          "ipv4": null
+        },
+        {
+          "id": "if-sw-gi12",
+          "name": "Gi0/12",
+          "physicalPortId": "port-sw-gi12",
+          "macAddress": "02:53:AF:A7:8E:6E",
+          "adminEnabled": true,
+          "ipv4": null
+        }
+      ],
+      "configuration": {
+        "hostname": "SW-1",
+        "switching": {
+          "macLearningEnabled": true
+        }
+      }
+    },
+    {
+      "id": "device-pc-b",
+      "name": "PC-B",
+      "kind": "pc",
+      "modelId": "pc-basic-v1",
+      "ports": [
+        {
+          "id": "port-pc-b-eth0",
+          "label": "Ethernet0",
+          "media": "ethernet",
+          "speedMbps": 1000,
+          "interfaceId": "if-pc-b-eth0"
+        }
+      ],
+      "interfaces": [
+        {
+          "id": "if-pc-b-eth0",
+          "name": "Ethernet0",
+          "physicalPortId": "port-pc-b-eth0",
+          "macAddress": "02:28:DC:79:E8:C8",
+          "adminEnabled": true,
+          "ipv4": {
+            "address": "192.168.10.20",
+            "prefixLength": 24
+          }
+        }
+      ],
+      "configuration": {
+        "hostname": "PC-B"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "cable-pc-a-to-switch",
+      "media": "ethernet",
+      "endpointA": {
+        "deviceId": "device-pc-a",
+        "portId": "port-pc-a-eth0"
+      },
+      "endpointB": {
+        "deviceId": "device-switch-1",
+        "portId": "port-sw-gi01"
+      }
+    },
+    {
+      "id": "cable-switch-to-pc-b",
+      "media": "ethernet",
+      "endpointA": {
+        "deviceId": "device-switch-1",
+        "portId": "port-sw-gi02"
+      },
+      "endpointB": {
+        "deviceId": "device-pc-b",
+        "portId": "port-pc-b-eth0"
+      }
+    }
+  ],
+  "presentation": {
+    "devicePositions": {
+      "device-pc-a": {
+        "x": 180,
+        "y": 240
+      },
+      "device-switch-1": {
+        "x": 500,
+        "y": 220
+      },
+      "device-pc-b": {
+        "x": 820,
+        "y": 240
+      }
+    },
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "physical": {
+    "racks": []
+  },
+  "simulation": {
+    "seed": 20261129,
+    "realtimeDisplayRate": 1
+  }
+}
